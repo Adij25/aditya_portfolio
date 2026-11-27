@@ -1,0 +1,142 @@
+/* =====================================================
+   GLOBAL DESIGN TOKENS + RESET
+   -----------------------------------------------------
+   Breakpoints used across the project (mobile-first,
+   always `min-width`):
+     base      320px+   phones
+     481px+    large phones / small tablets
+     600px+    (grid-only step: 2-column grids)
+     769px+    tablets  (desktop nav, row layouts)
+     1025px+   laptops / desktops
+     1800px+   large screens  (root font-size 18px)
+     2400px+   4K             (root font-size 20px)
+   Everything is sized in rem, so the 1800 / 2400 steps
+   scale the entire layout proportionally.
+===================================================== */
+
+:root {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* ---------- Colour ---------- */
+  --bg: #080808;
+  --bg-deep: #050505;
+  --surface: #101010;
+  --surface-2: #151515;
+  --text: #f4f4f4;
+  --muted: #8a8a8a; /* body copy on dark */
+  --dim: #7a7a7a; /* micro labels (>= 4.5:1 on --bg) */
+  --line: #222;
+  --purple: #a855f7;
+  --purple-light: #c084fc;
+
+  color: var(--text);
+  background: var(--bg);
+
+  /* ---------- Layout ---------- */
+  --nav-h: 4.375rem; /* 70px */
+  --container-max: 87.5rem; /* 1400px */
+  --gutter: max(
+    clamp(1.25rem, 3.5vw, 2.5rem),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  --container: min(var(--container-max), calc(100% - 2 * var(--gutter)));
+  --section-y: clamp(5.5rem, 14vw, 9.375rem); /* section padding   */
+  --block-y: clamp(3.5rem, 9vw, 6.875rem); /* inner block gap   */
+
+  /* ---------- Type: display (fluid) ---------- */
+  --fs-hero-max: 11.875rem; /* 190px */
+  --fs-section-max: 10.3125rem; /* 165px */
+  --fs-hero: clamp(2.4rem, 12.4vw, var(--fs-hero-max));
+  --fs-section: clamp(2.25rem, 11.2vw, var(--fs-section-max));
+
+  /* ---------- Type: text ---------- */
+  --fs-body: clamp(0.9375rem, 0.9rem + 0.1vw, 1.0625rem); /* 15 → 17px */
+  --fs-small: clamp(0.8125rem, 0.79rem + 0.08vw, 0.9375rem);
+  --fs-micro: 0.6875rem; /* 11px uppercase labels */
+
+  --tap: 2.75rem; /* 44px minimum touch target */
+}
+
+@media (min-width: 769px) {
+  :root {
+    --nav-h: 5rem; /* 80px */
+  }
+}
+
+/* Large screens + 4K: scale everything (all sizes are rem-based) */
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visible keyboard focus (the original had none) */
+:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
